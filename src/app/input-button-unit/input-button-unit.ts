@@ -7,5 +7,14 @@ import { Component } from '@angular/core';
   styleUrl: './input-button-unit.css',
 })
 export class InputButtonUnit {
-  title = 'Learn about components';
+  title = 'Mais euh';
+  constructor() {
+    console.log('InputButtonUnit constructor');
+    this.changetTitle('My first Angular component');
+    console.log('InputButtonUnit constructor title : ', this.title);
+  }
+  changetTitle(newTitle: string): void {
+    this.title = newTitle;
+    console.log('InputButtonUnit changetTitle title : ', this.title);
+  }
 }
