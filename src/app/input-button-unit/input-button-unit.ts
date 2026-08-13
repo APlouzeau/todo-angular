@@ -11,8 +11,8 @@ import { CommonModule } from '@angular/common';
 export class InputButtonUnit {
   title = 'Hello World';
 
-  changeTitle(newTitle: string): void {
-    this.title = newTitle;
+  changeTitle(inputElementReference: any): void {
+    this.title = inputElementReference.value;
   }
 
   getInputValue(event: Event): string {

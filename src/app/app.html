@@ -3,3 +3,9 @@
 </h1>
 
 <app-input-button-unit></app-input-button-unit>
+
+<ul>
+    @for (item of todoList; track item.title) {
+        <li> {{ item.title}}</li>
+    }
+</ul>

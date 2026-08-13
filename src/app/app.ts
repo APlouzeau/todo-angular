@@ -10,4 +10,12 @@ import { InputButtonUnit } from './input-button-unit/input-button-unit';
 })
 export class App {
   protected readonly title = signal('todo-list');
+  todoList = [
+    {title : 'install NodeJs'},
+    {title : 'install Angular CLI'},
+    {title : 'create new app'},
+    {title : 'serve app'},
+    {title : 'develop app'},
+    {title : 'deploy app'},
+  ]
 }
