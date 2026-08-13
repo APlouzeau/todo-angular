@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { TodoItem } from '../interfaces/todo-item';
 import { TodoItemCard } from '../todo-item/todo-item';
 import { InputButtonUnit } from '../input-button-unit/input-button-unit';
+import { TodoListService } from '../services/todo-list';
 
 @Component({
   selector: 'app-list-manager',
@@ -11,16 +12,13 @@ import { InputButtonUnit } from '../input-button-unit/input-button-unit';
   styleUrls: ['./list-manager.css'],
 })
 export class ListManager {
-  todoList: TodoItem[] = [
-    { title: '' },
-    { title: 'install Angular CLI' },
-    { title: 'create new app' },
-    { title: 'serve app' },
-    { title: 'develop app' },
-    { title: 'deploy app' },
-  ];
+  todoList: TodoItem[];
+  constructor(private todoListService: TodoListService) {
+    this.todoList = this.todoListService.getTodoList();
+  }
+  // Remove the redundant constructor
 
   addItem(title: string): void {
-    this.todoList.push({ title: title });
+    this.todoListService.getTodoList().push({ title: title });
   }
 }
