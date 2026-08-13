@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import type { TodoItem } from '../interfaces/todo-item';
 @Component({
   selector: 'app-todo-item-card',
@@ -8,4 +8,9 @@ import type { TodoItem } from '../interfaces/todo-item';
 })
 export class TodoItemCard {
   @Input() item!: TodoItem;
+  @Output() remove: EventEmitter<TodoItem> = new EventEmitter<TodoItem>();
+
+  removeItem(): void {
+    this.remove.emit(this.item);
+  }
 }

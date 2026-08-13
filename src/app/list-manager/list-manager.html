@@ -1,6 +1,6 @@
 <app-input-button-unit (submit)="addItem($event)"></app-input-button-unit>
 <ul>
   @for (item of todoList; track item.title) {
-  <li><app-todo-item-card [item]="item"></app-todo-item-card></li>
+  <li><app-todo-item-card [item]="item" (remove)="removeItem($event)"></app-todo-item-card></li>
   }
 </ul>
