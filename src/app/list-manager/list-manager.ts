@@ -19,6 +19,6 @@ export class ListManager {
   // Remove the redundant constructor
 
   addItem(title: string): void {
-    this.todoListService.getTodoList().push({ title: title });
+    this.todoListService.addItem({ title });
   }
 }
