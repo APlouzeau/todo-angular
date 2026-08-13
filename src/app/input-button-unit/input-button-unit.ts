@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -10,9 +10,10 @@ import { CommonModule } from '@angular/common';
 })
 export class InputButtonUnit {
   title = 'Hello World';
+  @Output() submit: EventEmitter<string> = new EventEmitter<string>();
 
-  changeTitle(inputElementReference: any): void {
-    this.title = inputElementReference.value;
+  submitValue(newTitle: string): void {
+    this.submit.emit(newTitle);
   }
 
   getInputValue(event: Event): string {

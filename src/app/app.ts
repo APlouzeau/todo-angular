@@ -20,4 +20,8 @@ export class App {
     { title: 'develop app' },
     { title: 'deploy app' },
   ];
+
+  addItem(title: string): void {
+    this.todoList.push({ title: title });
+  }
 }
