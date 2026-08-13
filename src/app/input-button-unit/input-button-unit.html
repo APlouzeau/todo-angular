@@ -1,6 +1,4 @@
 <p>input-button-unit works! The item title is : {{ title }}</p>
 
-{{ generateTitle() }}
-
-<input [value]="generateTitle()">
-<button>Save</button>
+<input [value]="title" (keyup.enter)="changeTitle(getInputValue($event))">
+<button (click)="changeTitle('Reset !')">Save</button>
