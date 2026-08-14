@@ -5,12 +5,12 @@ import { StorageService } from './storage';
 const todoListStorageKey = 'Todo_List';
 
 const defaultTodoList: TodoItem[] = [
-  { title: 'install NodeJS' },
-  { title: 'install Angular CLI' },
-  { title: 'create new app' },
-  { title: 'serve app' },
-  { title: 'develop app' },
-  { title: 'deploy app' },
+  { id: '1', title: 'install NodeJS' },
+  { id: '2', title: 'install Angular CLI' },
+  { id: '3', title: 'create new app' },
+  { id: '4', title: 'serve app' },
+  { id: '5', title: 'develop app' },
+  { id: '6', title: 'deploy app' },
 ];
 
 @Injectable({
@@ -27,21 +27,25 @@ export class TodoListService {
     this.storageService.setData(todoListStorageKey, this.todoList);
   }
 
-  addItem(item: TodoItem): void {
-    this.todoList.push(item);
-    this.saveList();
-  }
-
-  updateItem(item: TodoItem, changes: any): void {
-    const index = this.todoList.indexOf(item);
-    this.todoList[index] = { ...item, ...changes };
+  addItem(item: Omit<TodoItem, 'id'>): void {
+    const newItem = { ...item, id: this.generateId() };
+    this.todoList = [...this.todoList, newItem];
     this.saveList();
   }
 
   deleteItem(item: TodoItem): void {
-    const index = this.todoList.indexOf(item);
-    this.todoList.splice(index, 1);
+    this.todoList = this.todoList.filter((t) => t !== item);
     this.saveList();
+  }
+
+  updateItem(item: TodoItem, change: any): void {
+    const index = this.todoList.indexOf(item);
+    this.todoList[index] = { ...item, ...change };
+    this.saveList();
+  }
+
+  private generateId(): string {
+    return Math.random().toString(36).substr(2, 9);
   }
 
   getTodoList(): TodoItem[] {

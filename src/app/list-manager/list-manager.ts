@@ -25,4 +25,8 @@ export class ListManager {
   removeItem(item: TodoItem): void {
     this.todoListService.deleteItem(item);
   }
+
+  updateItem(item: TodoItem, change: any): void {
+    this.todoListService.updateItem(item, change);
+  }
 }
